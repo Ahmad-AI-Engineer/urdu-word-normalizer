@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urdu Morphological Stemmer Demo | OpenRouter & FastAPI</title>
+  <meta name="description" content="Client-ready demonstration of AI-powered Urdu morphological stemming using OpenRouter and FastAPI." />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Subtle Top Gold Accent Line -->
+  <div class="top-rule"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-logo-line">
+        <span class="hero-ornament">✤</span>
+        <h1>Urdu <span class="gold">Stemmer</span></h1>
+        <span class="hero-ornament">✤</span>
+      </div>
+      <div class="hero-urdu-subtitle" lang="ur">
+        اردو الفاظ کی صرفی بنیاد تلاش کریں
+      </div>
+      <p class="hero-subtitle">
+        AI-powered Urdu morphological stemming engine
+      </p>
+
+      <!-- Status Badges -->
+      <div class="badge-row">
+        <span class="badge badge-gold">
+          <span class="badge-dot"></span> {{ model }}
+        </span>
+        <span class="badge badge-emerald">
+          OpenRouter
+        </span>
+        <span class="badge badge-neutral">
+          FastAPI v{{ app_version }}
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Left (Input) / Right (Result) -->
+    <main class="workspace">
+
+      <!-- Input Card -->
+      <section class="card" aria-labelledby="input-title">
+        <div class="card-header">
+          <h2 id="input-title" class="card-title">Input</h2>
+          <span id="word-counter">0 / {{ max_words }} Urdu words</span>
+        </div>
+
+        <textarea
+          id="urdu-input"
+          placeholder="اردو لفظ، الفاظ یا مختصر جملہ یہاں لکھیں..."
+          rows="5"
+          spellcheck="false"
+          autocomplete="off"
+        ></textarea>
+
+        <div id="validation-msg"></div>
+
+        <div class="btn-row">
+          <button id="btn-stem" class="btn btn-primary" type="button">
+            <span class="btn-label">Stem Text</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button id="btn-clear" class="btn btn-secondary" type="button">
+            Clear
+          </button>
+        </div>
+      </section>
+
+      <!-- Result Card -->
+      <section class="card" aria-labelledby="result-title">
+        <div class="card-header">
+          <h2 id="result-title" class="card-title">Result</h2>
+          <button id="btn-copy-result" class="btn btn-ghost btn-sm" type="button" title="Copy stemmed text">
+            Copy Result
+          </button>
+        </div>
+
+        <!-- Initial Placeholder State -->
+        <div id="result-placeholder" class="result-placeholder">
+          <div class="result-placeholder-icon">✦</div>
+          <p>Enter Urdu text on the left or select an example below to view stemming results.</p>
+        </div>
+
+        <!-- Populated Result State -->
+        <div id="result-content" class="result-content">
+          <div class="result-block">
+            <div class="result-block-label">Original</div>
+            <div id="original-display" class="result-text"></div>
+          </div>
+
+          <div class="result-block">
+            <div class="result-block-label">Stemmed</div>
+            <div id="stemmed-display" class="result-text stemmed"></div>
+          </div>
+
+          <!-- Secondary Execution Stats -->
+          <div class="stats-row">
+            <div class="stat-chip">Processed: <span id="stat-processed">0</span> words</div>
+            <div class="stat-chip">Changed: <span id="stat-changed">0</span></div>
+            <div class="stat-chip">Cache Hits: <span id="stat-cache-hits">0</span></div>
+            <div class="stat-chip">API Calls: <span id="stat-api-calls">0</span></div>
+            <div class="stat-chip">Latency: <span id="stat-latency">0ms</span></div>
+          </div>
+        </div>
+
+        <!-- API Error Alert -->
+        <div id="api-error" class="api-error" role="alert">
+          <span class="api-error-icon">⚠️</span>
+          <div id="api-error-text"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Word-by-Word Transformations View -->
+    <section id="word-table-section" class="word-table-section card" aria-labelledby="word-analysis-title">
+      <div class="card-header">
+        <h2 id="word-analysis-title" class="card-title">Word-by-Word Transformation</h2>
+      </div>
+      <table class="word-table">
+        <thead>
+          <tr>
+            <th class="urdu-col">Original Word</th>
+            <th style="width: 40px; text-align: center;"></th>
+            <th class="urdu-col">Stemmed Form</th>
+            <th style="width: 130px;">Status</th>
+          </tr>
+        </thead>
+        <tbody id="word-table-body">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Decorative Divider -->
+    <div class="gold-divider">
+      <span class="gold-divider-icon">✤</span>
+    </div>
+
+    <!-- Ready-To-Use Demo Examples -->
+    <section aria-labelledby="examples-title">
+      <h2 id="examples-title" class="section-heading">Try an Example</h2>
+      <p class="section-desc">Click any card or "Use Example" to test without typing Urdu manually.</p>
+
+      <div class="examples-grid">
+
+        <!-- Example 1 -->
+        <div class="example-card" data-text="کتابوں">
+          <div class="example-tag">Single Word</div>
+          <div class="example-text">کتابوں</div>
+          <div class="example-footer">
+            <button class="btn btn-ghost btn-sm btn-copy-example" type="button">Copy</button>
+            <button class="btn btn-secondary btn-sm btn-use-example" type="button">Use Example</button>
+          </div>
+        </div>
+
+        <!-- Example 2 -->
+        <div class="example-card" data-text="کتابیں گاڑیوں لڑکیاں کھیلتے پڑھتا">
+          <div class="example-tag">Multiple Words</div>
+          <div class="example-text">کتابیں گاڑیوں لڑکیاں کھیلتے پڑھتا</div>
+          <div class="example-footer">
+            <button class="btn btn-ghost btn-sm btn-copy-example" type="button">Copy</button>
+            <button class="btn btn-secondary btn-sm btn-use-example" type="button">Use Example</button>
+          </div>
+        </div>
+
+        <!-- Example 3 -->
+        <div class="example-card" data-text="میں کتابیں پڑھتا ہوں۔">
+          <div class="example-tag">Sentence</div>
+          <div class="example-text">میں کتابیں پڑھتا ہوں۔</div>
+          <div class="example-footer">
+            <button class="btn btn-ghost btn-sm btn-copy-example" type="button">Copy</button>
+            <button class="btn btn-secondary btn-sm btn-use-example" type="button">Use Example</button>
+          </div>
+        </div>
+
+        <!-- Example 4 -->
+        <div class="example-card" data-text="لڑکیاں گاڑیوں میں بیٹھتی ہیں۔">
+          <div class="example-tag">Sentence</div>
+          <div class="example-text">لڑکیاں گاڑیوں میں بیٹھتی ہیں۔</div>
+          <div class="example-footer">
+            <button class="btn btn-ghost btn-sm btn-copy-example" type="button">Copy</button>
+            <button class="btn btn-secondary btn-sm btn-use-example" type="button">Use Example</button>
+          </div>
+        </div>
+
+        <!-- Example 5 -->
+        <div class="example-card" data-text="طلباء نئی کتابوں سے سبق یاد کرتے ہیں۔">
+          <div class="example-tag">Short Demo Text</div>
+          <div class="example-text">طلباء نئی کتابوں سے سبق یاد کرتے ہیں۔</div>
+          <div class="example-footer">
+            <button class="btn btn-ghost btn-sm btn-copy-example" type="button">Copy</button>
+            <button class="btn btn-secondary btn-sm btn-use-example" type="button">Use Example</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- System Architecture & Config Bar -->
+    <div class="info-bar">
+      <div class="info-item">
+        <div class="info-label">Model</div>
+        <div class="info-value">{{ model }}</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Processing</div>
+        <div class="info-value">Word-level AI stemming</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">API</div>
+        <div class="info-value">OpenRouter</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>Urdu Stemmer Demo • FastAPI & OpenRouter • Version {{ app_version }}</p>
+      <p>Morphological stemming preserving syntax and punctuation.</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="copy-flash" class="copy-flash" role="status" aria-live="polite"></div>
+
+  <!-- Client Script -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

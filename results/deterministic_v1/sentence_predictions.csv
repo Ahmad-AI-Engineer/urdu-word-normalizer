@@ -1,0 +1,6 @@
+﻿type,input_sentence,gold_sentence,predicted_sentence,exact_match,token_count,token_matches,edit_distance,error_type
+sentence,کتابیں کتابیں گاڑیوں,کتاب کتاب گاڑی,کتاب کتاب گاڑی,1,3,3,0,correct
+sentence,میں کتابیں پڑھتا ہوں۔,میں کتاب پڑھ ہوں۔,میں کتاب پڑھتا ہوں۔,0,4,3,2,mismatch
+sentence,لڑکیاں گاڑیوں میں بیٹھتی ہیں۔,لڑکی گاڑی میں بیٹھ ہیں۔,لڑکی گاڑی میں بیٹھ ہیں۔,1,5,5,0,correct
+sentence,طلباء نئی کتابوں سے سبق یاد کرتے ہیں۔,طلباء نئی کتاب سے سبق یاد کر ہیں۔,طلباء نئی کتاب سے سبق یاد کرتے ہیں۔,0,8,7,2,mismatch
+sentence,کتابیں گاڑیوں لڑکیاں کھیلتے پڑھتا,کتاب گاڑی لڑکی کھیل پڑھ,کتاب گاڑی لڑکی کھیلتے پڑھتا,0,5,3,4,mismatch

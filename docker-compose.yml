@@ -1,0 +1,15 @@
+services:
+  urdu-stemmer:
+    build: .
+    ports:
+      - "${HOST_PORT:-8000}:8000"
+    env_file:
+      - .env
+    volumes:
+      - stemmer_cache:/app/cache
+      - stemmer_results:/app/results
+    restart: unless-stopped
+
+volumes:
+  stemmer_cache:
+  stemmer_results:

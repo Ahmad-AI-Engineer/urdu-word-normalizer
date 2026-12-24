@@ -1,0 +1,50 @@
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments and credentials
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Runtime data (keep the checked-in benchmark under results/deterministic_v1)
+cache/
+results/demo_runs/
+results/latest_demo_run.json
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.swp
+*.swo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Publication exclusions
+.env
+.env.*
+.secrets/
+credentials/
+**/token.json
+**/*_tokens.json
+*.enc
+*.duckdb
+*.zip
+*.rar
+__pycache__/
+node_modules/
+.venv/
+.output/
+.wxt/

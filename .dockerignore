@@ -1,0 +1,20 @@
+# The production image copies only requirements.txt, app/, and src/.
+.git/
+.env
+.env.*
+!.env.example
+**/__pycache__/
+**/*.py[cod]
+.venv/
+venv/
+env/
+cache/
+results/
+data/
+test.py
+README.md
+.gitignore
+.dockerignore
+docker-compose*.yml
+*.tmp
+*.temp

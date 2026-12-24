@@ -1,0 +1,14 @@
+{
+  "model_requested": "Qwen/Qwen3.5-9B:cheapest",
+  "model_returned": "Qwen/Qwen3.5-9B:cheapest",
+  "provider": "Hugging Face Inference Providers",
+  "prompt_version": "urdu-stem-v5-deterministic",
+  "temperature": 0.0,
+  "thinking_enabled": false,
+  "batch_size": 20,
+  "word_samples": 260,
+  "sentence_samples": 5,
+  "timestamp": "2026-09-11T12:00:33.647002+00:00",
+  "api_calls": 0,
+  "cache_hits": 269
+}

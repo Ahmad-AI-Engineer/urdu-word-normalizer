@@ -1,0 +1,79 @@
+========================================================================
+URDU MORPHOLOGICAL STEMMER — EVALUATION REPORT
+========================================================================
+Requested Model:           Qwen/Qwen3.5-9B:cheapest
+Returned Model:            Qwen/Qwen3.5-9B:cheapest
+Provider:                  Hugging Face Inference Providers
+Prompt Version:            urdu-stem-v5-deterministic
+Temperature:               0.0 (deterministic greedy)
+Thinking Enabled:          False
+Batch Size:                20
+Timestamp:                 2026-09-11 12:00:33Z
+
+SAMPLES SUMMARY
+Total Word Samples:        260 (200 changed, 60 unchanged)
+Total Sentence Samples:    5
+Total Evaluated Samples:   265
+
+WORD-LEVEL BENCHMARK METRICS (260 Words)
+Exact matches:             225 / 260
+Exact-match accuracy:      86.5%
+Character-level accuracy:  94.8%
+Average edit distance:     0.2077
+
+CHANGED VS UNCHANGED WORDS
+Changed words:             200
+Changed-word accuracy:     82.5% (Target: >= 80%)
+Unchanged words:           60
+Unchanged-word accuracy:   100.0%
+
+ERROR ANALYSIS (Word-level)
+Total errors:              35
+Over-stemming:             1
+Under-stemming:            29
+Substitution:              3
+Unrelated:                 2
+
+SENTENCE-LEVEL METRICS (5 Sentences)
+Total sentences:           5
+Exact sentence matches:    2
+Sentence exact accuracy:   40.0%
+
+Sentence Urdu word tokens: 25
+Correct sentence tokens:   21
+Sentence token accuracy:   84.0%
+Changed-token accuracy:    73.3% (11/15)
+Unchanged-token accuracy:  100.0% (10/10)
+
+API USAGE & CACHE
+API calls used:            0 / 20
+Cache hits:                269
+
+PRIMARY BENCHMARK GOAL
+PASS — changed-word accuracy is 82.5% (target >= 80%).
+
+========================================================================
+COMPARISON TO PREVIOUS RUN
+========================================================================
+PREVIOUS RUN
+Overall exact accuracy:    81.5%
+Changed-word accuracy:     76.0%
+Unchanged-word accuracy:   100.0%
+Sentence exact accuracy:   40.0%
+
+NEW DETERMINISTIC RUN
+Overall exact accuracy:    86.5%
+Changed-word accuracy:     82.5%
+Unchanged-word accuracy:   100.0%
+Sentence exact accuracy:   40.0%
+
+DIFFERENCE
+Overall:                   +5.0%
+Changed words:             +6.5%
+Unchanged words:           +0.0%
+Sentence exact:            +0.0%
+
+* Note: This run uses deterministic generation (temperature=0) and corrected
+sentence gold targets that strictly reflect word-level stemming. The sentence
+comparison is not fully equivalent because sentence targets were revised.
+========================================================================
